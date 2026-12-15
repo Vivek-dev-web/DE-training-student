@@ -1,6 +1,6 @@
 # Day 40: dbt, Snowflake and release management
 
-*Week 8 · Deployment with Git and Azure DevOps · Day 40* · [Slides (PDF)](../../slides/week08/day40-dbt-snowflake-and-release-management.pdf)
+*Week 8 · Deployment with Git and Azure DevOps · Day 40* · [Slides (PDF)](../../slides/week08/day40-dbt-snowflake-and-release-management.pdf) · [Concept notes](../../notes/week08/day40-dbt-snowflake-and-release-management.md)
 
 Put it all together: one multi-stage release that moves every component from dev to test to prod, with approvals and a way back.
 

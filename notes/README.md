@@ -60,4 +60,12 @@ read. Read it after the session, or before it if you like to come prepared.
 - Day 34: [Monitoring, alerting and error handling](week07/day34-monitoring-alerting-and-error-handling.md)
 - Day 35: [ADF performance, cost and reuse](week07/day35-adf-performance-cost-and-reuse.md)
 
-35 of 50 days written; the rest follow.
+## Week 8: Git and Azure DevOps
+
+- Day 36: [Git for data teams](week08/day36-git-for-data-teams.md)
+- Day 37: [Azure DevOps and CI pipelines](week08/day37-azure-devops-and-ci-pipelines.md)
+- Day 38: [CI/CD for ADF](week08/day38-ci-cd-for-adf.md)
+- Day 39: [CI/CD for Databricks, Functions and infrastructure](week08/day39-ci-cd-for-databricks-functions-and-infrastructure.md)
+- Day 40: [dbt, Snowflake and release management](week08/day40-dbt-snowflake-and-release-management.md)
+
+40 of 50 days written; the rest follow.

@@ -1,6 +1,6 @@
 # Day 37: Azure DevOps and CI pipelines
 
-*Week 8 · Deployment with Git and Azure DevOps · Day 37* · [Slides (PDF)](../../slides/week08/day37-azure-devops-and-ci-pipelines.pdf)
+*Week 8 · Deployment with Git and Azure DevOps · Day 37* · [Slides (PDF)](../../slides/week08/day37-azure-devops-and-ci-pipelines.pdf) · [Concept notes](../../notes/week08/day37-azure-devops-and-ci-pipelines.md)
 
 Every pull request is checked automatically: lint, unit tests and a dbt build in a throwaway schema.
 

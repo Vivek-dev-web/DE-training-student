@@ -1,6 +1,6 @@
 # Day 38: CI/CD for ADF
 
-*Week 8 · Deployment with Git and Azure DevOps · Day 38* · [Slides (PDF)](../../slides/week08/day38-ci-cd-for-adf.pdf)
+*Week 8 · Deployment with Git and Azure DevOps · Day 38* · [Slides (PDF)](../../slides/week08/day38-ci-cd-for-adf.pdf) · [Concept notes](../../notes/week08/day38-ci-cd-for-adf.md)
 
 Build the factory from main with the npm package, then deploy it to test with its own settings and triggers handled safely.
 
