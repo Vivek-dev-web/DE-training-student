@@ -1,6 +1,6 @@
 # Day 8: Snowflake architecture
 
-*Week 2 · Foundations and Snowflake core · Day 8* · [Slides (PDF)](../../slides/week02/day08-snowflake-architecture.pdf)
+*Week 2 · Foundations and Snowflake core · Day 8* · [Slides (PDF)](../../slides/week02/day08-snowflake-architecture.pdf) · [Concept notes](../../notes/week02/day08-snowflake-architecture.md)
 
 Set up a Snowflake account the way a platform team would: roles, warehouses and cost controls first.
 

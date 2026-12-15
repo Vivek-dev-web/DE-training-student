@@ -1,6 +1,6 @@
 # Day 9: Loading data into Snowflake
 
-*Week 2 · Foundations and Snowflake core · Day 9* · [Slides (PDF)](../../slides/week02/day09-loading-data-into-snowflake.pdf)
+*Week 2 · Foundations and Snowflake core · Day 9* · [Slides (PDF)](../../slides/week02/day09-loading-data-into-snowflake.pdf) · [Concept notes](../../notes/week02/day09-loading-data-into-snowflake.md)
 
 Load Cartwise CSV and JSON files into Snowflake with stages, file formats and COPY INTO, and catch the bad rows.
 

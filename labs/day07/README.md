@@ -1,6 +1,6 @@
 # Day 7: Data modelling
 
-*Week 2 · Foundations and Snowflake core · Day 7* · [Slides (PDF)](../../slides/week02/day07-data-modelling.pdf)
+*Week 2 · Foundations and Snowflake core · Day 7* · [Slides (PDF)](../../slides/week02/day07-data-modelling.pdf) · [Concept notes](../../notes/week02/day07-data-modelling.md)
 
 Design the Cartwise star schema: grain first, then facts, dimensions and history.
 

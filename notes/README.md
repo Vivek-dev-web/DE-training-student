@@ -12,4 +12,12 @@ read. Read it after the session, or before it if you like to come prepared.
 - Day 4: [APIs, databases and secrets](week01/day04-apis-databases-and-secrets.md)
 - Day 5: [Code quality and packaging](week01/day05-code-quality-and-packaging.md)
 
-Weeks 2–10 follow.
+## Week 2: Foundations and Snowflake core
+
+- Day 6: [Modern data platforms](week02/day06-modern-data-platforms.md)
+- Day 7: [Data modelling](week02/day07-data-modelling.md)
+- Day 8: [Snowflake architecture](week02/day08-snowflake-architecture.md)
+- Day 9: [Loading data into Snowflake](week02/day09-loading-data-into-snowflake.md)
+- Day 10: [Snowflake data features](week02/day10-snowflake-data-features.md)
+
+10 of 50 days written; the rest follow.

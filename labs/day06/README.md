@@ -1,6 +1,6 @@
 # Day 6: Modern data platforms
 
-*Week 2 · Foundations and Snowflake core · Day 6* · [Slides (PDF)](../../slides/week02/day06-modern-data-platforms.pdf)
+*Week 2 · Foundations and Snowflake core · Day 6* · [Slides (PDF)](../../slides/week02/day06-modern-data-platforms.pdf) · [Concept notes](../../notes/week02/day06-modern-data-platforms.md)
 
 Warehouse, lake or lakehouse? Map every Cartwise dataset to where it should land and how it should load.
 
