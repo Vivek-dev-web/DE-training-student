@@ -6,7 +6,7 @@ Meet Cartwise Retail, set up your Python workspace and write your first data scr
 
 ## Objectives
 
-- Explain the 9-week route and what you will build
+- Explain the 10-week route and what you will build
 - Set up VS Code, Python 3.11+, Git and a virtual environment
 - Generate the Cartwise dataset pack on your laptop
 - Use Python types, control flow, functions and comprehensions to read data files
