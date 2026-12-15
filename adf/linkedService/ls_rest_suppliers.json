@@ -1,0 +1,11 @@
+{
+  "name": "ls_rest_suppliers",
+  "properties": {
+    "type": "RestService",
+    "typeProperties": {
+      "url": "https://stabcdevcartwise.blob.core.windows.net/api/",
+      "enableServerCertificateValidation": true,
+      "authenticationType": "Anonymous"
+    }
+  }
+}

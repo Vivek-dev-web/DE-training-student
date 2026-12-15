@@ -1,0 +1,24 @@
+{
+  "name": "tr_clickstream_landed",
+  "properties": {
+    "type": "BlobEventsTrigger",
+    "runtimeState": "Stopped",
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "pl_master",
+          "type": "PipelineReference"
+        }
+      }
+    ],
+    "typeProperties": {
+      "blobPathBeginsWith": "/landing/blobs/clickstream/",
+      "blobPathEndsWith": ".jsonl",
+      "ignoreEmptyBlobs": true,
+      "events": [
+        "Microsoft.Storage.BlobCreated"
+      ],
+      "scope": "/subscriptions/<sub>/resourceGroups/rg-cartwise-abc/providers/Microsoft.Storage/storageAccounts/stabcdevcartwise"
+    }
+  }
+}

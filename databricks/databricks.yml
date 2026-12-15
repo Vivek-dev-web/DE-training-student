@@ -1,0 +1,41 @@
+# Declarative Automation Bundle (formerly Databricks Asset Bundles), day 39.
+bundle:
+  name: cartwise
+
+include:
+  - resources/*.yml
+
+artifacts:
+  cartwise_transforms:
+    type: whl
+    path: ../python/cartwise_transforms
+    build: python -m build --wheel
+
+variables:
+  catalog:
+    default: cartwise
+  landing_path:
+    description: abfss:// path of the landing container
+    default: abfss://landing@stabcdevcartwise.dfs.core.windows.net
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-0000000000000000.0.azuredatabricks.net   # your dev workspace URL
+  test:
+    workspace:
+      host: https://adb-1111111111111111.1.azuredatabricks.net   # your test workspace URL
+    run_as:
+      service_principal_name: 00000000-0000-0000-0000-000000000000  # test service principal app ID
+    variables:
+      landing_path: abfss://landing@stabctestcartwise.dfs.core.windows.net
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-2222222222222222.2.azuredatabricks.net
+    run_as:
+      service_principal_name: 00000000-0000-0000-0000-000000000001
+    variables:
+      landing_path: abfss://landing@stabcprodcartwise.dfs.core.windows.net

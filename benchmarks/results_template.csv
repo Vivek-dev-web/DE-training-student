@@ -1,0 +1,10 @@
+query,name,snowflake_1x_s,snowflake_1x_inr,snowflake_10x_s,snowflake_10x_inr,databricks_1x_s,databricks_1x_inr,databricks_10x_s,databricks_10x_inr,notes
+q1,daily_sales_by_channel,,,,,,,,,
+q2,top_products_by_margin,,,,,,,,,
+q3,rolling_7d_sales_per_store,,,,,,,,,
+q4,session_conversion,,,,,,,,,
+q5,tier_at_order_time,,,,,,,,,
+q6,payment_attempts_flattened,,,,,,,,,
+q7,stockouts_vs_sales,,,,,,,,,
+q8,distinct_customers_per_city_month,,,,,,,,,
+dbt,dbt build,,,,,,,,,

@@ -1,0 +1,18 @@
+# Checks for this course repo itself on GitHub. Trainees use pipelines/ci.yml in Azure DevOps.
+name: checks
+on:
+  push: { branches: [ main ] }
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: pip install -e "python/cartwise_validator[dev]" -e "python/cartwise_transforms[dev]" pytest ruff
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q python/cartwise_validator python/cartwise_transforms functions/tests

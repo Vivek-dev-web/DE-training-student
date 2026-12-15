@@ -1,0 +1,23 @@
+{
+  "name": "adf-abcdev-cartwise",
+  "location": "centralindia",
+  "identity": {
+    "type": "SystemAssigned"
+  },
+  "properties": {
+    "globalParameters": {
+      "env": {
+        "type": "String",
+        "value": "dev"
+      },
+      "lake_account": {
+        "type": "String",
+        "value": "stabcdevcartwise"
+      },
+      "function_app": {
+        "type": "String",
+        "value": "func-abcdev-cartwise"
+      }
+    }
+  }
+}

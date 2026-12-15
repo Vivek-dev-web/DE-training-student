@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: One row per order line of a Completed order. 232,544 rows and 51,314,271.81 INR on the default dataset.
+    columns:
+      - name: order_item_id
+        tests: [unique, not_null]
+      - name: store_id
+        tests:
+          - relationships: {to: ref('dim_store'), field: store_id}
+  - name: dim_customer
+    description: Customer history (SCD type 2) built from snap_customers.
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+  - name: dim_product
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+  - name: dim_store
+    columns:
+      - name: store_id
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+exposures:
+  - name: sales_dashboard
+    type: dashboard
+    maturity: medium
+    description: Daily sales, sales by city and top products (day 25).
+    depends_on:
+      - ref('fct_sales')
+      - ref('dim_store')
+      - ref('dim_product')
+    owner:
+      name: Cartwise analytics

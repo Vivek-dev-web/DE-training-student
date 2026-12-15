@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": { "value": "adf-abcprod-cartwise" },
+    "ls_adls_properties_typeProperties_url": { "value": "https://stabcprodcartwise.dfs.core.windows.net/" },
+    "ls_keyvault_properties_typeProperties_baseUrl": { "value": "https://kv-abcprod-cartwise.vault.azure.net/" },
+    "ls_sql_properties_typeProperties_server": { "value": "sql-abcprod-cartwise.database.windows.net" },
+    "default_properties_env_value": { "value": "prod" },
+    "default_properties_lake_account_value": { "value": "stabcprodcartwise" }
+  }
+}

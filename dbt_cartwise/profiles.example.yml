@@ -1,0 +1,33 @@
+# Copy to ~/.dbt/profiles.yml. Secrets come from environment variables, never this file.
+dbt_cartwise:
+  target: snowflake
+  outputs:
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SF_ACCOUNT') }}"
+      user: "{{ env_var('SF_USER') }}"
+      password: "{{ env_var('SF_PASSWORD', '') }}"
+      private_key_path: "{{ env_var('SF_PRIVATE_KEY_PATH', '') }}"
+      role: transformer
+      warehouse: wh_transform
+      database: analytics
+      schema: "dbt_{{ env_var('USER', 'dev') }}"
+      threads: 4
+    ci:   # day 37: one schema per pull request
+      type: snowflake
+      account: "{{ env_var('SF_ACCOUNT') }}"
+      user: "{{ env_var('SF_USER') }}"
+      private_key_path: "{{ env_var('SF_PRIVATE_KEY_PATH', '') }}"
+      role: transformer
+      warehouse: wh_transform
+      database: analytics
+      schema: "{{ env_var('DBT_SCHEMA', 'ci') }}"
+      threads: 4
+    databricks:   # day 25
+      type: databricks
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      catalog: cartwise
+      schema: "dbt_{{ env_var('USER', 'dev') }}"
+      threads: 4

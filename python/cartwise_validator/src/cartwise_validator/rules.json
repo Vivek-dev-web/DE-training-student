@@ -1,0 +1,12 @@
+{
+  "stores": {"format": "csv", "columns": ["store_id", "store_name", "city", "state", "region", "store_format", "size_sqft", "open_date", "manager_email"], "numeric": ["size_sqft"], "key": "store_id"},
+  "products": {"format": "csv", "columns": ["product_id", "product_name", "category", "sub_category", "brand", "unit_price", "cost_price", "pack_size", "is_active", "launched_date"], "numeric": ["unit_price", "cost_price"], "key": "product_id", "non_negative": ["unit_price", "cost_price"]},
+  "customers": {"format": "csv", "columns": ["customer_id", "first_name", "last_name", "email", "phone", "city", "state", "loyalty_tier", "preferred_store_id", "marketing_opt_in", "signup_date", "updated_at"], "numeric": [], "key": "customer_id"},
+  "customers_cdc": {"format": "csv", "columns": ["op", "customer_id", "first_name", "last_name", "email", "phone", "city", "state", "loyalty_tier", "marketing_opt_in", "change_ts"], "numeric": [], "allowed": {"op": ["I", "U", "D"]}},
+  "orders": {"format": "csv", "columns": ["order_id", "order_ts", "customer_id", "store_id", "channel", "order_status", "payment_method", "item_count", "order_total", "currency", "created_at", "updated_at"], "numeric": ["item_count", "order_total"], "key": "order_id", "date_column": "order_ts", "allowed": {"channel": ["Store", "Online", "App"], "order_status": ["Completed", "Cancelled", "Returned"]}},
+  "order_items": {"format": "csv", "columns": ["order_item_id", "order_id", "line_number", "product_id", "quantity", "unit_price", "discount_pct", "line_total"], "numeric": ["quantity", "unit_price", "discount_pct", "line_total"], "key": "order_item_id", "positive": ["quantity"]},
+  "payments": {"format": "jsonl", "keys": ["payment_id", "order_id", "paid_at", "amount", "method", "status"], "key": "payment_id"},
+  "clickstream": {"format": "jsonl", "keys": ["event_id", "event_ts", "event_type", "session_id"], "key": "event_id", "date_column": "event_ts"},
+  "inventory": {"format": "parquet", "columns": ["snapshot_date", "store_id", "product_id", "on_hand_qty", "reorder_point", "on_order_qty", "last_received_date"], "non_negative": ["on_hand_qty"]},
+  "suppliers": {"format": "json", "keys": ["page", "data", "next_page"]}
+}

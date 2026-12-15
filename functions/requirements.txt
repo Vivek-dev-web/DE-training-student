@@ -1,0 +1,6 @@
+azure-functions
+azure-identity
+azure-storage-blob
+pyarrow>=15
+# The week 1 validator is copied into ./vendor by build_package.sh before deployment.
+./vendor/cartwise_validator

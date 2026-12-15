@@ -1,0 +1,123 @@
+{
+  "name": "pl_orders_incremental",
+  "properties": {
+    "description": "Watermark load of dbo.orders (day 31). Run it twice: the second run copies 0 rows.",
+    "parameters": {
+      "window_start": {
+        "type": "string"
+      },
+      "window_end": {
+        "type": "string"
+      }
+    },
+    "activities": [
+      {
+        "name": "lkp_old_wm",
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": "SELECT last_watermark FROM dbo.etl_control WHERE source_name = 'orders_sql'"
+          },
+          "dataset": {
+            "referenceName": "ds_sql_query",
+            "type": "DatasetReference"
+          }
+        }
+      },
+      {
+        "name": "lkp_new_wm",
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": "SELECT CONVERT(varchar(27), MAX(updated_at), 121) AS wm FROM dbo.orders"
+          },
+          "dataset": {
+            "referenceName": "ds_sql_query",
+            "type": "DatasetReference"
+          }
+        }
+      },
+      {
+        "name": "cp_delta",
+        "type": "Copy",
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 120
+        },
+        "dependsOn": [
+          {
+            "activity": "lkp_old_wm",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "lkp_new_wm",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "referenceName": "ds_sql_query",
+            "type": "DatasetReference"
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_adls_parquet",
+            "type": "DatasetReference",
+            "parameters": {
+              "container": "bronze",
+              "folder": "orders_incremental",
+              "file": "@{concat('orders_', pipeline().RunId, '.parquet')}"
+            }
+          }
+        ],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "@concat('SELECT * FROM dbo.orders WHERE updated_at > ''', activity('lkp_old_wm').output.firstRow.last_watermark, ''' AND updated_at <= ''', activity('lkp_new_wm').output.firstRow.wm, '''')",
+              "type": "Expression"
+            }
+          },
+          "sink": {
+            "type": "ParquetSink"
+          }
+        }
+      },
+      {
+        "name": "upd_wm",
+        "type": "Script",
+        "dependsOn": [
+          {
+            "activity": "cp_delta",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "ls_sql",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "scripts": [
+            {
+              "type": "NonQuery",
+              "text": {
+                "value": "@concat('UPDATE dbo.etl_control SET last_watermark = ''', activity('lkp_new_wm').output.firstRow.wm, ''' WHERE source_name = ''orders_sql''')",
+                "type": "Expression"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

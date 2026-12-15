@@ -1,0 +1,10 @@
+# Paths for Azure Databricks (day 21). Replace <storage> with your account name.
+inputs:
+  orders: abfss://landing@<storage>.dfs.core.windows.net/orders/*.csv
+  order_items: abfss://landing@<storage>.dfs.core.windows.net/order_items/*.csv
+  stores: abfss://landing@<storage>.dfs.core.windows.net/stores.csv
+  customers: abfss://landing@<storage>.dfs.core.windows.net/customers.csv
+  payments: abfss://landing@<storage>.dfs.core.windows.net/payments.jsonl
+  clickstream: abfss://landing@<storage>.dfs.core.windows.net/clickstream/*.jsonl
+output_catalog: cartwise.silver
+quarantine_root: /Volumes/cartwise/bronze/quarantine

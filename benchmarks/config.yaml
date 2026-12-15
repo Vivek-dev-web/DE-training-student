@@ -1,0 +1,34 @@
+# Table names per platform. Change them if your schemas differ (dbt dev targets add a suffix, e.g. dev_marts).
+snowflake:
+  setup: ["ALTER SESSION SET USE_CACHED_RESULT = FALSE"]
+  tables:
+    orders: raw.cartwise.orders
+    events: raw.cartwise.v_clickstream          # created by prep/snowflake.sql
+    payments: raw.cartwise.payments
+    inventory: raw.cartwise.inventory
+    fct_sales: analytics.marts.fct_sales
+    dim_product: analytics.marts.dim_product
+    dim_customer: analytics.marts.dim_customer
+    dim_store: analytics.marts.dim_store
+databricks:
+  setup: ["SET use_cached_result = false"]
+  tables:
+    orders: cartwise.bronze.bronze_orders
+    events: cartwise.silver.silver_clickstream
+    payments: cartwise.bronze.payments             # created by prep/databricks.sql
+    inventory: cartwise.bronze.inventory           # created by prep/databricks.sql
+    fct_sales: cartwise.marts.fct_sales
+    dim_product: cartwise.marts.dim_product
+    dim_customer: cartwise.marts.dim_customer
+    dim_store: cartwise.marts.dim_store
+duckdb:
+  setup: []
+  tables:
+    orders: bench_raw.orders
+    events: bench_raw.events
+    payments: bench_raw.payments
+    inventory: bench_raw.inventory
+    fct_sales: dbt_test_marts.fct_sales
+    dim_product: dbt_test_marts.dim_product
+    dim_customer: dbt_test_marts.dim_customer
+    dim_store: dbt_test_marts.dim_store

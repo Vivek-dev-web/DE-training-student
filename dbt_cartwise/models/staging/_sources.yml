@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: cartwise
+    description: Raw Cartwise tables, loaded as delivered (day 9 in Snowflake, day 22 in Databricks bronze).
+    database: "{{ 'raw' if target.type == 'snowflake' else 'cartwise' }}"
+    schema: "{{ 'cartwise' if target.type == 'snowflake' else 'bronze' }}"
+    tables:
+      - name: orders
+        loaded_at_field: updated_at
+        freshness:
+          warn_after: {count: 24, period: hour}
+      - name: order_items
+      - name: customers
+      - name: customers_current
+        description: Current customers after CDC is applied (day 11 task or day 22 MERGE).
+      - name: products
+      - name: stores

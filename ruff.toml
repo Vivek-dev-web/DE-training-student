@@ -1,0 +1,9 @@
+line-length = 110
+# Deck generators and the seeded data generator are kept as written (changing them could change outputs).
+extend-exclude = ["tools/decks", "data/generate_data.py"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[lint.isort]
+known-first-party = ["cartwise_validator", "cartwise_transforms", "routing"]

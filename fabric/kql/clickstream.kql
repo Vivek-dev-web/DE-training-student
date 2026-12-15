@@ -1,0 +1,22 @@
+// Day 49: eventhouse eh_cartwise, table clickstream (filled by labs/day49/replay.py through es_clickstream).
+// The replay sends 2026-09-28 events, so filter on the event time, not ago(1h).
+
+// 1. Events per minute by type (time chart tile)
+clickstream
+| where event_ts between (datetime(2026-09-28) .. datetime(2026-09-29))
+| summarize events = count() by bin(event_ts, 1m), event_type
+| render timechart
+
+// 2. Funnel: sessions that viewed, added to cart and purchased
+clickstream
+| summarize viewed = countif(event_type == "product_view"),
+            carted = countif(event_type == "add_to_cart"),
+            bought = countif(event_type == "purchase") by session_id
+| summarize sessions = count(), with_cart = countif(carted > 0), purchases = countif(bought > 0)
+| extend conversion = round(100.0 * purchases / sessions, 1)
+
+// 3. Top products added to cart
+clickstream
+| where event_type == "add_to_cart"
+| summarize adds = count() by product_id
+| top 10 by adds

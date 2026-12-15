@@ -1,0 +1,13 @@
+{
+  "name": "ds_rest_suppliers",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_rest_suppliers",
+      "type": "LinkedServiceReference"
+    },
+    "type": "RestResource",
+    "typeProperties": {
+      "relativeUrl": "suppliers/page_1.json"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+# Multi-stage release (days 38-40): build once, deploy the same artifacts to test, then prod.
+trigger:
+  branches: { include: [ main ] }
+pr: none
+
+pool: { vmImage: ubuntu-latest }
+
+variables:
+  devFactoryId: /subscriptions/$(subscriptionId)/resourceGroups/rg-cartwise-dev/providers/Microsoft.DataFactory/factories/adf-abcdev-cartwise
+
+stages:
+  - stage: Build
+    jobs:
+      - job: build
+        steps:
+          - task: UsePythonVersion@0
+            inputs: { versionSpec: '3.11' }
+          - script: |
+              pip install build ruff
+              ruff check .
+              python -m build --wheel python/cartwise_transforms --outdir dist
+              ./functions/build_package.sh
+            displayName: Wheel and function package
+          - task: NodeTool@0
+            inputs: { versionSpec: '20.x' }
+          - script: |
+              cd build && npm install
+              npm run build validate $(Build.Repository.LocalPath)/adf $(devFactoryId)
+              npm run build export $(Build.Repository.LocalPath)/adf $(devFactoryId) "ArmTemplate"
+            displayName: ADF validate and export
+          - publish: build/ArmTemplate
+            artifact: adf
+          - publish: functions/func.zip
+            artifact: func
+          - publish: dist
+            artifact: wheel
+
+  - stage: Test
+    dependsOn: Build
+    jobs:
+      - deployment: deploy_test
+        environment: cartwise-test             # no approval
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - template: templates/deploy-env.yml
+                  parameters:
+                    env: test
+                    serviceConnection: sc-cartwise-test
+                    resourceGroup: rg-cartwise-test
+                    factoryName: adf-abctest-cartwise
+                    functionApp: func-abctest-cartwise
+
+  - stage: Prod
+    dependsOn: Test
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: deploy_prod
+        environment: cartwise-prod             # add an approval and a business-hours check here
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - template: templates/deploy-env.yml
+                  parameters:
+                    env: prod
+                    serviceConnection: sc-cartwise-prod
+                    resourceGroup: rg-cartwise-prod
+                    factoryName: adf-abcprod-cartwise
+                    functionApp: func-abcprod-cartwise

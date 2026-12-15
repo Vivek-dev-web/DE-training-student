@@ -1,0 +1,42 @@
+# Generated data (rebuild with data/generate_data.py)
+data/cartwise_data/
+data/cartwise_10x/
+*.zip
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+build/node_modules/
+build/ArmTemplate/
+.pytest_cache/
+.ruff_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# dbt
+dbt_cartwise/target/
+dbt_cartwise/dbt_packages/
+dbt_cartwise/logs/
+profiles.yml
+*.duckdb
+
+# Secrets: never commit these
+.env
+*.pem
+*.p8
+*.key
+local.settings.json
+functions/vendor/
+functions/func.zip
+
+# Databricks bundles
+.databricks/
+
+# Generated outputs
+benchmarks/results.csv
+tools/decks/out/
+
+.DS_Store

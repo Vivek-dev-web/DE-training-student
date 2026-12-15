@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per current customer, names tidied, 'None' tier turned into null.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: email
+        description: Known issue - 400 emails are shared by 800 customers (planted).
+        tests:
+          - unique: {config: {severity: warn}}
+      - name: city
+        description: Known issue - about 3% of customers have no city (planted).
+        tests:
+          - not_null: {config: {severity: warn}}
+
+  - name: stg_products
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: category
+        description: Known issue - 15 products have no category (planted).
+        tests:
+          - not_null: {config: {severity: warn}}
+      - name: unit_price
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config: {severity: warn}
+
+  - name: stg_stores
+    columns:
+      - name: store_id
+        tests: [unique, not_null]
+
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: channel
+        tests:
+          - accepted_values: {values: ["Store", "Online", "App"]}
+      - name: order_status
+        tests:
+          - accepted_values: {values: ["Completed", "Cancelled", "Returned"]}
+      - name: customer_id
+        description: Known issue - 280 orders reference customers that do not exist (planted).
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+              config: {severity: warn}
+      - name: store_id
+        tests:
+          - relationships: {to: ref('stg_stores'), field: store_id}
+
+  - name: stg_order_items
+    columns:
+      - name: order_item_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests:
+          - relationships: {to: ref('stg_orders'), field: order_id}
+      - name: quantity
+        description: Known issue - 512 lines have quantity 0 (planted).

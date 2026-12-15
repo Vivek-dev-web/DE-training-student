@@ -1,0 +1,58 @@
+# Pull request checks (day 37). Add as build validation on main in Azure Repos branch policies.
+trigger: none
+pr:
+  branches: { include: [ main ] }
+
+pool: { vmImage: ubuntu-latest }
+
+variables:
+  - group: vg-snowflake-ci            # linked to Key Vault: snowflake-private-key, SF_ACCOUNT, SF_USER
+  - name: DBT_SCHEMA
+    value: ci_pr_$(System.PullRequest.PullRequestId)
+
+stages:
+  - stage: Checks
+    jobs:
+      - job: python
+        displayName: Lint and unit tests
+        steps:
+          - task: UsePythonVersion@0
+            inputs: { versionSpec: '3.11' }
+          - script: |
+              sudo apt-get install -y -q openjdk-17-jre-headless
+              pip install -e "python/cartwise_validator[dev]" -e "python/cartwise_transforms[dev]" pytest ruff
+            displayName: Install
+          - script: ruff check . && ruff format --check .
+            displayName: Lint
+          - script: |
+              pytest -q python/cartwise_validator --junitxml=results-validator.xml
+              pytest -q python/cartwise_transforms --junitxml=results-transforms.xml
+              pytest -q functions/tests --junitxml=results-functions.xml
+            displayName: Unit tests
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs: { testResultsFiles: 'results-*.xml' }
+
+      - job: dbt
+        displayName: dbt build in a PR schema
+        steps:
+          - task: UsePythonVersion@0
+            inputs: { versionSpec: '3.11' }
+          - script: |
+              pip install dbt-core dbt-snowflake
+              mkdir -p ~/.dbt && cp dbt_cartwise/profiles.example.yml ~/.dbt/profiles.yml
+              echo "$(snowflake-private-key)" > $(Agent.TempDirectory)/sf_key.p8
+              cd dbt_cartwise
+              dbt deps
+              dbt build --target ci
+            env:
+              SF_ACCOUNT: $(SF_ACCOUNT)
+              SF_USER: $(SF_USER)
+              SF_PRIVATE_KEY_PATH: $(Agent.TempDirectory)/sf_key.p8
+            displayName: dbt build (target ci)
+
+      - job: validate_infra
+        displayName: Bicep and bundle validation
+        steps:
+          - script: az bicep build --file setup/azure_main.bicep --stdout > /dev/null
+            displayName: Bicep compiles

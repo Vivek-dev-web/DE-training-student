@@ -1,0 +1,65 @@
+{
+  "name": "pl_master",
+  "properties": {
+    "description": "Metadata-driven ingestion: one run per active row of dbo.etl_control (day 28).",
+    "activities": [
+      {
+        "name": "lkp_sources",
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": "SELECT * FROM dbo.etl_control WHERE is_active = 1 ORDER BY priority"
+          },
+          "dataset": {
+            "referenceName": "ds_sql_query",
+            "type": "DatasetReference"
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "fe_sources",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "lkp_sources",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('lkp_sources').output.value",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 4,
+          "activities": [
+            {
+              "name": "run_load_one",
+              "type": "ExecutePipeline",
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "pl_load_one",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "source_name": "@item().source_name",
+                  "source_type": "@item().source_type",
+                  "source_path": "@item().source_path",
+                  "source_folder": "@if(contains(coalesce(item().source_path, ''), '/'), first(split(item().source_path, '/')), '')",
+                  "source_file": "@last(split(coalesce(item().source_path, ''), '/'))",
+                  "source_query": "@coalesce(item().source_query, '')",
+                  "sink_path": "@item().sink_path"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

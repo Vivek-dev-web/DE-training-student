@@ -1,0 +1,92 @@
+# One environment's deployment: infrastructure, Snowflake, ADF, Databricks, Functions, dbt.
+parameters:
+  - name: env
+    type: string
+  - name: serviceConnection
+    type: string
+  - name: resourceGroup
+    type: string
+  - name: factoryName
+    type: string
+  - name: functionApp
+    type: string
+
+steps:
+  - task: AzureCLI@2
+    displayName: Infrastructure (Bicep what-if, then deploy)
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        az deployment group what-if -g ${{ parameters.resourceGroup }} -f setup/azure_main.bicep -p setup/${{ parameters.env }}.bicepparam
+        az deployment group create  -g ${{ parameters.resourceGroup }} -f setup/azure_main.bicep -p setup/${{ parameters.env }}.bicepparam
+
+  - script: |
+      pip install schemachange
+      echo "$(snowflake-private-key)" > $(Agent.TempDirectory)/sf_key.p8
+      schemachange deploy -f snowflake -a $(SF_ACCOUNT) -u $(SF_USER) -r SYSADMIN -w WH_TRANSFORM \
+        -c METADATA.SCHEMACHANGE.CHANGE_HISTORY --create-change-history-table
+    displayName: Snowflake change scripts
+    env:
+      SNOWFLAKE_PRIVATE_KEY_PATH: $(Agent.TempDirectory)/sf_key.p8
+
+  - task: AzurePowerShell@5
+    displayName: ADF - stop triggers
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      azurePowerShellVersion: LatestVersion
+      ScriptPath: $(Pipeline.Workspace)/adf/PrePostDeploymentScript.Ver2.ps1
+      ScriptArguments: >-
+        -armTemplate "$(Pipeline.Workspace)/adf/ARMTemplateForFactory.json"
+        -ResourceGroupName ${{ parameters.resourceGroup }} -DataFactoryName ${{ parameters.factoryName }}
+        -predeployment $true -deleteDeployment $false
+
+  - task: AzureResourceManagerTemplateDeployment@3
+    displayName: ADF - deploy
+    inputs:
+      deploymentScope: Resource Group
+      azureResourceManagerConnection: ${{ parameters.serviceConnection }}
+      resourceGroupName: ${{ parameters.resourceGroup }}
+      location: centralindia
+      csmFile: $(Pipeline.Workspace)/adf/ARMTemplateForFactory.json
+      csmParametersFile: adf-config/${{ parameters.env }}.parameters.json
+      deploymentMode: Incremental
+
+  - task: AzurePowerShell@5
+    displayName: ADF - start triggers and clean up
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      azurePowerShellVersion: LatestVersion
+      ScriptPath: $(Pipeline.Workspace)/adf/PrePostDeploymentScript.Ver2.ps1
+      ScriptArguments: >-
+        -armTemplate "$(Pipeline.Workspace)/adf/ARMTemplateForFactory.json"
+        -ResourceGroupName ${{ parameters.resourceGroup }} -DataFactoryName ${{ parameters.factoryName }}
+        -predeployment $false -deleteDeployment $true
+
+  - task: AzureCLI@2
+    displayName: Databricks bundle
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+        pip install build
+        cd databricks
+        databricks bundle validate -t ${{ parameters.env }}
+        databricks bundle deploy   -t ${{ parameters.env }}
+
+  - task: AzureFunctionApp@2
+    displayName: Functions
+    inputs:
+      connectedServiceNameARM: ${{ parameters.serviceConnection }}
+      appType: functionAppLinux
+      appName: ${{ parameters.functionApp }}
+      package: $(Pipeline.Workspace)/func/func.zip
+
+  - script: |
+      pip install dbt-core dbt-snowflake
+      mkdir -p ~/.dbt && cp dbt_cartwise/profiles.example.yml ~/.dbt/profiles.yml
+      cd dbt_cartwise && dbt deps && dbt build --target snowflake
+    displayName: dbt build

@@ -1,0 +1,75 @@
+{
+  "name": "pl_daily",
+  "properties": {
+    "description": "The whole daily run (day 32): ingest, Databricks medallion job, then notify.",
+    "parameters": {
+      "window_start": {
+        "type": "string"
+      }
+    },
+    "activities": [
+      {
+        "name": "run_master",
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "pl_master",
+            "type": "PipelineReference"
+          },
+          "waitOnCompletion": true
+        }
+      },
+      {
+        "name": "dbx_medallion",
+        "type": "DatabricksJob",
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 120
+        },
+        "dependsOn": [
+          {
+            "activity": "run_master",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "ls_databricks",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "jobId": "<cartwise_daily job id>",
+          "jobParameters": {
+            "run_id": "@pipeline().RunId"
+          }
+        }
+      },
+      {
+        "name": "af_notify",
+        "type": "AzureFunctionActivity",
+        "dependsOn": [
+          {
+            "activity": "dbx_medallion",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "ls_function",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "functionName": "notify",
+          "method": "POST",
+          "body": {
+            "value": "@json(concat('{\"run_id\":\"', pipeline().RunId, '\",\"pipeline\":\"pl_daily\"}'))",
+            "type": "Expression"
+          }
+        }
+      }
+    ]
+  }
+}

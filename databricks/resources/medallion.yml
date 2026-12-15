@@ -1,0 +1,45 @@
+resources:
+  pipelines:
+    cartwise_medallion:
+      name: cartwise_medallion
+      catalog: ${var.catalog}
+      schema: silver
+      serverless: true
+      configuration:
+        landing_path: ${var.landing_path}
+        catalog: ${var.catalog}
+      libraries:
+        - file: { path: ../pipelines/bronze.sql }
+        - file: { path: ../pipelines/silver.sql }
+        - file: { path: ../pipelines/gold.sql }
+
+  jobs:
+    cartwise_daily:
+      name: cartwise_daily
+      parameters:
+        - name: run_id
+          default: manual
+      tasks:
+        - task_key: medallion
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.cartwise_medallion.id}
+        - task_key: summary
+          depends_on: [ { task_key: medallion } ]
+          environment_key: default
+          python_wheel_task:
+            package_name: cartwise_transforms
+            entry_point: cartwise-summary
+            parameters: ["--run-id", "{{job.parameters.run_id}}",
+                         "--tables", "${var.catalog}.silver.silver_orders", "${var.catalog}.silver.gold_daily_sales"]
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies:
+              - ../python/cartwise_transforms/dist/*.whl
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: Asia/Kolkata
+        pause_status: PAUSED
+      email_notifications:
+        on_failure: []   # add your email address

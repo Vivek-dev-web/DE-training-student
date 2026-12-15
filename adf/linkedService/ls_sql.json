@@ -1,0 +1,12 @@
+{
+  "name": "ls_sql",
+  "properties": {
+    "type": "AzureSqlDatabase",
+    "typeProperties": {
+      "server": "sql-abcdev-cartwise.database.windows.net",
+      "database": "cartwise",
+      "encrypt": "mandatory",
+      "authenticationType": "SystemAssignedManagedIdentity"
+    }
+  }
+}

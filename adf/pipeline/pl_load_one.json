@@ -1,0 +1,468 @@
+{
+  "name": "pl_load_one",
+  "properties": {
+    "description": "Loads one source from etl_control into bronze (day 28). FILE sources are validated by the Azure Function first (day 29).",
+    "parameters": {
+      "source_name": {
+        "type": "string"
+      },
+      "source_type": {
+        "type": "string"
+      },
+      "source_path": {
+        "type": "string"
+      },
+      "source_folder": {
+        "type": "string"
+      },
+      "source_file": {
+        "type": "string"
+      },
+      "source_query": {
+        "type": "string"
+      },
+      "sink_path": {
+        "type": "string"
+      }
+    },
+    "activities": [
+      {
+        "name": "sw_type",
+        "type": "Switch",
+        "typeProperties": {
+          "on": {
+            "value": "@pipeline().parameters.source_type",
+            "type": "Expression"
+          },
+          "cases": [
+            {
+              "value": "FILE",
+              "activities": [
+                {
+                  "name": "af_validate",
+                  "type": "AzureFunctionActivity",
+                  "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 120
+                  },
+                  "linkedServiceName": {
+                    "referenceName": "ls_function",
+                    "type": "LinkedServiceReference"
+                  },
+                  "typeProperties": {
+                    "functionName": "validate",
+                    "method": "POST",
+                    "body": {
+                      "value": "@json(concat('{\"container\":\"landing\",\"path\":\"', pipeline().parameters.source_path, '\",\"dataset\":\"', pipeline().parameters.source_name, '\"}'))",
+                      "type": "Expression"
+                    }
+                  }
+                },
+                {
+                  "name": "if_valid",
+                  "type": "IfCondition",
+                  "dependsOn": [
+                    {
+                      "activity": "af_validate",
+                      "dependencyConditions": [
+                        "Succeeded"
+                      ]
+                    }
+                  ],
+                  "typeProperties": {
+                    "expression": {
+                      "value": "@equals(activity('af_validate').output.status, 'PASS')",
+                      "type": "Expression"
+                    },
+                    "ifTrueActivities": [
+                      {
+                        "name": "cp_file",
+                        "type": "Copy",
+                        "policy": {
+                          "timeout": "0.01:00:00",
+                          "retry": 2,
+                          "retryIntervalInSeconds": 120
+                        },
+                        "inputs": [
+                          {
+                            "referenceName": "ds_adls_binary",
+                            "type": "DatasetReference",
+                            "parameters": {
+                              "container": "landing",
+                              "folder": "@{pipeline().parameters.source_folder}",
+                              "file": "@{pipeline().parameters.source_file}"
+                            }
+                          }
+                        ],
+                        "outputs": [
+                          {
+                            "referenceName": "ds_adls_binary",
+                            "type": "DatasetReference",
+                            "parameters": {
+                              "container": "bronze",
+                              "folder": "@{pipeline().parameters.sink_path}",
+                              "file": ""
+                            }
+                          }
+                        ],
+                        "typeProperties": {
+                          "source": {
+                            "type": "BinarySource",
+                            "storeSettings": {
+                              "type": "AzureBlobFSReadSettings",
+                              "recursive": true,
+                              "wildcardFolderPath": "@{pipeline().parameters.source_folder}",
+                              "wildcardFileName": "@{pipeline().parameters.source_file}"
+                            }
+                          },
+                          "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                              "type": "AzureBlobFSWriteSettings"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "name": "audit_ok",
+                        "type": "Script",
+                        "dependsOn": [
+                          {
+                            "activity": "cp_file",
+                            "dependencyConditions": [
+                              "Succeeded"
+                            ]
+                          }
+                        ],
+                        "linkedServiceName": {
+                          "referenceName": "ls_sql",
+                          "type": "LinkedServiceReference"
+                        },
+                        "typeProperties": {
+                          "scripts": [
+                            {
+                              "type": "NonQuery",
+                              "text": {
+                                "value": "@concat('INSERT INTO dbo.etl_audit (pipeline_run_id, source_name, status, rows_read, rows_written, started_at, ended_at) VALUES (''', pipeline().RunId, ''', ''', pipeline().parameters.source_name, ''', ''SUCCEEDED'', ', string(activity('cp_file').output.rowsRead), ', ', string(activity('cp_file').output.rowsCopied), ', ''', activity('cp_file').ExecutionStartTime, ''', ''', utcNow(), ''')')",
+                                "type": "Expression"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "audit_fail",
+                        "type": "Script",
+                        "dependsOn": [
+                          {
+                            "activity": "cp_file",
+                            "dependencyConditions": [
+                              "Failed"
+                            ]
+                          }
+                        ],
+                        "linkedServiceName": {
+                          "referenceName": "ls_sql",
+                          "type": "LinkedServiceReference"
+                        },
+                        "typeProperties": {
+                          "scripts": [
+                            {
+                              "type": "NonQuery",
+                              "text": {
+                                "value": "@concat('INSERT INTO dbo.etl_audit (pipeline_run_id, source_name, status, error_message, ended_at) VALUES (''', pipeline().RunId, ''', ''', pipeline().parameters.source_name, ''', ''FAILED'', ''', replace(activity('cp_file').error.message, '''', ''''''), ''', ''', utcNow(), ''')')",
+                                "type": "Expression"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "fail_run",
+                        "type": "Fail",
+                        "dependsOn": [
+                          {
+                            "activity": "audit_fail",
+                            "dependencyConditions": [
+                              "Succeeded"
+                            ]
+                          }
+                        ],
+                        "typeProperties": {
+                          "message": {
+                            "value": "@concat('Load failed: ', activity('cp_file').error.message)",
+                            "type": "Expression"
+                          },
+                          "errorCode": "500"
+                        }
+                      }
+                    ],
+                    "ifFalseActivities": [
+                      {
+                        "name": "fail_validation",
+                        "type": "Fail",
+                        "typeProperties": {
+                          "message": {
+                            "value": "@concat('Validation failed: ', string(activity('af_validate').output.errors))",
+                            "type": "Expression"
+                          },
+                          "errorCode": "422"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "value": "SQL",
+              "activities": [
+                {
+                  "name": "cp_sql",
+                  "type": "Copy",
+                  "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 120
+                  },
+                  "inputs": [
+                    {
+                      "referenceName": "ds_sql_query",
+                      "type": "DatasetReference"
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "referenceName": "ds_adls_parquet",
+                      "type": "DatasetReference",
+                      "parameters": {
+                        "container": "bronze",
+                        "folder": "@{pipeline().parameters.sink_path}",
+                        "file": "@{concat(pipeline().parameters.source_name, '_', pipeline().RunId, '.parquet')}"
+                      }
+                    }
+                  ],
+                  "typeProperties": {
+                    "source": {
+                      "type": "AzureSqlSource",
+                      "sqlReaderQuery": {
+                        "value": "@pipeline().parameters.source_query",
+                        "type": "Expression"
+                      }
+                    },
+                    "sink": {
+                      "type": "ParquetSink"
+                    },
+                    "enableSkipIncompatibleRow": true
+                  }
+                },
+                {
+                  "name": "audit_ok",
+                  "type": "Script",
+                  "dependsOn": [
+                    {
+                      "activity": "cp_sql",
+                      "dependencyConditions": [
+                        "Succeeded"
+                      ]
+                    }
+                  ],
+                  "linkedServiceName": {
+                    "referenceName": "ls_sql",
+                    "type": "LinkedServiceReference"
+                  },
+                  "typeProperties": {
+                    "scripts": [
+                      {
+                        "type": "NonQuery",
+                        "text": {
+                          "value": "@concat('INSERT INTO dbo.etl_audit (pipeline_run_id, source_name, status, rows_read, rows_written, started_at, ended_at) VALUES (''', pipeline().RunId, ''', ''', pipeline().parameters.source_name, ''', ''SUCCEEDED'', ', string(activity('cp_sql').output.rowsRead), ', ', string(activity('cp_sql').output.rowsCopied), ', ''', activity('cp_sql').ExecutionStartTime, ''', ''', utcNow(), ''')')",
+                          "type": "Expression"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "audit_fail",
+                  "type": "Script",
+                  "dependsOn": [
+                    {
+                      "activity": "cp_sql",
+                      "dependencyConditions": [
+                        "Failed"
+                      ]
+                    }
+                  ],
+                  "linkedServiceName": {
+                    "referenceName": "ls_sql",
+                    "type": "LinkedServiceReference"
+                  },
+                  "typeProperties": {
+                    "scripts": [
+                      {
+                        "type": "NonQuery",
+                        "text": {
+                          "value": "@concat('INSERT INTO dbo.etl_audit (pipeline_run_id, source_name, status, error_message, ended_at) VALUES (''', pipeline().RunId, ''', ''', pipeline().parameters.source_name, ''', ''FAILED'', ''', replace(activity('cp_sql').error.message, '''', ''''''), ''', ''', utcNow(), ''')')",
+                          "type": "Expression"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "fail_run",
+                  "type": "Fail",
+                  "dependsOn": [
+                    {
+                      "activity": "audit_fail",
+                      "dependencyConditions": [
+                        "Succeeded"
+                      ]
+                    }
+                  ],
+                  "typeProperties": {
+                    "message": {
+                      "value": "@concat('Load failed: ', activity('cp_sql').error.message)",
+                      "type": "Expression"
+                    },
+                    "errorCode": "500"
+                  }
+                }
+              ]
+            },
+            {
+              "value": "REST",
+              "activities": [
+                {
+                  "name": "cp_rest",
+                  "type": "Copy",
+                  "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 120
+                  },
+                  "inputs": [
+                    {
+                      "referenceName": "ds_rest_suppliers",
+                      "type": "DatasetReference"
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "referenceName": "ds_adls_json",
+                      "type": "DatasetReference",
+                      "parameters": {
+                        "container": "bronze",
+                        "folder": "@{pipeline().parameters.sink_path}",
+                        "file": "suppliers.json"
+                      }
+                    }
+                  ],
+                  "typeProperties": {
+                    "source": {
+                      "type": "RestSource",
+                      "paginationRules": {
+                        "AbsoluteUrl": "$.next_page"
+                      }
+                    },
+                    "sink": {
+                      "type": "JsonSink"
+                    }
+                  }
+                },
+                {
+                  "name": "audit_ok",
+                  "type": "Script",
+                  "dependsOn": [
+                    {
+                      "activity": "cp_rest",
+                      "dependencyConditions": [
+                        "Succeeded"
+                      ]
+                    }
+                  ],
+                  "linkedServiceName": {
+                    "referenceName": "ls_sql",
+                    "type": "LinkedServiceReference"
+                  },
+                  "typeProperties": {
+                    "scripts": [
+                      {
+                        "type": "NonQuery",
+                        "text": {
+                          "value": "@concat('INSERT INTO dbo.etl_audit (pipeline_run_id, source_name, status, rows_read, rows_written, started_at, ended_at) VALUES (''', pipeline().RunId, ''', ''', pipeline().parameters.source_name, ''', ''SUCCEEDED'', ', string(activity('cp_rest').output.rowsRead), ', ', string(activity('cp_rest').output.rowsCopied), ', ''', activity('cp_rest').ExecutionStartTime, ''', ''', utcNow(), ''')')",
+                          "type": "Expression"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "audit_fail",
+                  "type": "Script",
+                  "dependsOn": [
+                    {
+                      "activity": "cp_rest",
+                      "dependencyConditions": [
+                        "Failed"
+                      ]
+                    }
+                  ],
+                  "linkedServiceName": {
+                    "referenceName": "ls_sql",
+                    "type": "LinkedServiceReference"
+                  },
+                  "typeProperties": {
+                    "scripts": [
+                      {
+                        "type": "NonQuery",
+                        "text": {
+                          "value": "@concat('INSERT INTO dbo.etl_audit (pipeline_run_id, source_name, status, error_message, ended_at) VALUES (''', pipeline().RunId, ''', ''', pipeline().parameters.source_name, ''', ''FAILED'', ''', replace(activity('cp_rest').error.message, '''', ''''''), ''', ''', utcNow(), ''')')",
+                          "type": "Expression"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "fail_run",
+                  "type": "Fail",
+                  "dependsOn": [
+                    {
+                      "activity": "audit_fail",
+                      "dependencyConditions": [
+                        "Succeeded"
+                      ]
+                    }
+                  ],
+                  "typeProperties": {
+                    "message": {
+                      "value": "@concat('Load failed: ', activity('cp_rest').error.message)",
+                      "type": "Expression"
+                    },
+                    "errorCode": "500"
+                  }
+                }
+              ]
+            }
+          ],
+          "defaultActivities": [
+            {
+              "name": "fail_unknown_type",
+              "type": "Fail",
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Unknown source type ', pipeline().parameters.source_type)",
+                  "type": "Expression"
+                },
+                "errorCode": "400"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+# Paths for running on a laptop (day 20). Relative to the repo root.
+inputs:
+  orders: data/cartwise_data/orders/*.csv
+  order_items: data/cartwise_data/order_items/*.csv
+  stores: data/cartwise_data/stores.csv
+  customers: data/cartwise_data/customers.csv
+  payments: data/cartwise_data/payments.jsonl
+  clickstream: data/cartwise_data/clickstream/*.jsonl
+output_root: out/silver
+quarantine_root: out/quarantine
