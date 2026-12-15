@@ -1,6 +1,6 @@
 # Day 42: Orchestration and open formats
 
-*Week 9 · Comparative study and capstone · Day 42* · [Slides (PDF)](../../slides/week09/day42-orchestration-and-open-formats.pdf)
+*Week 9 · Comparative study and capstone · Day 42* · [Slides (PDF)](../../slides/week09/day42-orchestration-and-open-formats.pdf) · [Concept notes](../../notes/week09/day42-orchestration-and-open-formats.md)
 
 Which tool should orchestrate, and can two platforms share one copy of the data? A hands-on look at both questions.
 

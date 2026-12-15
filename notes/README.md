@@ -68,4 +68,12 @@ read. Read it after the session, or before it if you like to come prepared.
 - Day 39: [CI/CD for Databricks, Functions and infrastructure](week08/day39-ci-cd-for-databricks-functions-and-infrastructure.md)
 - Day 40: [dbt, Snowflake and release management](week08/day40-dbt-snowflake-and-release-management.md)
 
-40 of 50 days written; the rest follow.
+## Week 9: Comparison and capstone
+
+- Day 41: [Snowflake vs Azure Databricks](week09/day41-snowflake-vs-azure-databricks.md)
+- Day 42: [Orchestration and open formats](week09/day42-orchestration-and-open-formats.md)
+- Day 43: [Legacy migration patterns](week09/day43-legacy-migration-patterns.md)
+- Day 44: [Capstone build](week09/day44-capstone-build.md)
+- Day 45: [Capstone review and career prep](week09/day45-capstone-review-and-career-prep.md)
+
+45 of 50 days written; the rest follow.
