@@ -1,6 +1,6 @@
 # Day 27: Copy activity in depth
 
-*Week 6 · Azure Data Factory and Azure Functions · Day 27* · [Slides (PDF)](../../slides/week06/day27-copy-activity-in-depth.pdf)
+*Week 6 · Azure Data Factory and Azure Functions · Day 27* · [Slides (PDF)](../../slides/week06/day27-copy-activity-in-depth.pdf) · [Concept notes](../../notes/week06/day27-copy-activity-in-depth.md)
 
 Copy a database table and a paged REST API into the lake, with parameters, partitions and fault tolerance.
 

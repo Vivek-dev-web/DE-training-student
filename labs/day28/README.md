@@ -1,6 +1,6 @@
 # Day 28: Control flow and metadata-driven pipelines
 
-*Week 6 · Azure Data Factory and Azure Functions · Day 28* · [Slides (PDF)](../../slides/week06/day28-control-flow-and-metadata-driven-pipelines.pdf)
+*Week 6 · Azure Data Factory and Azure Functions · Day 28* · [Slides (PDF)](../../slides/week06/day28-control-flow-and-metadata-driven-pipelines.pdf) · [Concept notes](../../notes/week06/day28-control-flow-and-metadata-driven-pipelines.md)
 
 Build one generic pipeline that loads every Cartwise source from a control table, and audits each run.
 

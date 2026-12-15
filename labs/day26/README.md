@@ -1,6 +1,6 @@
 # Day 26: ADF architecture
 
-*Week 6 · Azure Data Factory and Azure Functions · Day 26* · [Slides (PDF)](../../slides/week06/day26-adf-architecture.pdf)
+*Week 6 · Azure Data Factory and Azure Functions · Day 26* · [Slides (PDF)](../../slides/week06/day26-adf-architecture.pdf) · [Concept notes](../../notes/week06/day26-adf-architecture.md)
 
 Set up Azure Data Factory properly from day one: Git-connected, managed identity everywhere, no secrets stored in the factory.
 

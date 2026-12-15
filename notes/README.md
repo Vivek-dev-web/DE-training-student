@@ -44,4 +44,12 @@ read. Read it after the session, or before it if you like to come prepared.
 - Day 24: [Lakeflow pipelines and jobs](week05/day24-lakeflow-pipelines-and-jobs.md)
 - Day 25: [Databricks SQL and dbt on Databricks](week05/day25-databricks-sql-and-dbt-on-databricks.md)
 
-25 of 50 days written; the rest follow.
+## Week 6: Azure Data Factory and Azure Functions
+
+- Day 26: [ADF architecture](week06/day26-adf-architecture.md)
+- Day 27: [Copy activity in depth](week06/day27-copy-activity-in-depth.md)
+- Day 28: [Control flow and metadata-driven pipelines](week06/day28-control-flow-and-metadata-driven-pipelines.md)
+- Day 29: [Azure Functions for data engineering](week06/day29-azure-functions-for-data-engineering.md)
+- Day 30: [Mapping data flows](week06/day30-mapping-data-flows.md)
+
+30 of 50 days written; the rest follow.
