@@ -1,6 +1,6 @@
 # Day 32: Orchestrating the full platform
 
-*Week 7 · ADF advanced features and integration · Day 32* · [Slides (PDF)](../../slides/week07/day32-orchestrating-the-full-platform.pdf)
+*Week 7 · ADF advanced features and integration · Day 32* · [Slides (PDF)](../../slides/week07/day32-orchestrating-the-full-platform.pdf) · [Concept notes](../../notes/week07/day32-orchestrating-the-full-platform.md)
 
 One daily run across ADF, Databricks, Snowflake and dbt, with one run ID you can trace through all of them.
 

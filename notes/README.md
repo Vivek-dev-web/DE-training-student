@@ -52,4 +52,12 @@ read. Read it after the session, or before it if you like to come prepared.
 - Day 29: [Azure Functions for data engineering](week06/day29-azure-functions-for-data-engineering.md)
 - Day 30: [Mapping data flows](week06/day30-mapping-data-flows.md)
 
-30 of 50 days written; the rest follow.
+## Week 7: Advanced ADF and integration
+
+- Day 31: [Incremental and event-driven loads](week07/day31-incremental-and-event-driven-loads.md)
+- Day 32: [Orchestrating the full platform](week07/day32-orchestrating-the-full-platform.md)
+- Day 33: [Security and networking](week07/day33-security-and-networking.md)
+- Day 34: [Monitoring, alerting and error handling](week07/day34-monitoring-alerting-and-error-handling.md)
+- Day 35: [ADF performance, cost and reuse](week07/day35-adf-performance-cost-and-reuse.md)
+
+35 of 50 days written; the rest follow.

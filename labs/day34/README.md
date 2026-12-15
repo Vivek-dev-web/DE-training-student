@@ -1,6 +1,6 @@
 # Day 34: Monitoring, alerting and error handling
 
-*Week 7 · ADF advanced features and integration · Day 34* · [Slides (PDF)](../../slides/week07/day34-monitoring-alerting-and-error-handling.pdf)
+*Week 7 · ADF advanced features and integration · Day 34* · [Slides (PDF)](../../slides/week07/day34-monitoring-alerting-and-error-handling.pdf) · [Concept notes](../../notes/week07/day34-monitoring-alerting-and-error-handling.md)
 
 Know a pipeline failed before the business does, and know why, from logs, alerts and audit tables.
 

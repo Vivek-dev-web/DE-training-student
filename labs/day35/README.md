@@ -1,6 +1,6 @@
 # Day 35: ADF performance, cost and reuse
 
-*Week 7 · ADF advanced features and integration · Day 35* · [Slides (PDF)](../../slides/week07/day35-adf-performance-cost-and-reuse.pdf)
+*Week 7 · ADF advanced features and integration · Day 35* · [Slides (PDF)](../../slides/week07/day35-adf-performance-cost-and-reuse.pdf) · [Concept notes](../../notes/week07/day35-adf-performance-cost-and-reuse.md)
 
 Make the daily run faster and cheaper, package what you built for reuse, and see where Fabric Data Factory fits.
 
