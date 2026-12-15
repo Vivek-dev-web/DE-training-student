@@ -28,4 +28,12 @@ read. Read it after the session, or before it if you like to come prepared.
 - Day 14: [dbt fundamentals](week03/day14-dbt-fundamentals.md)
 - Day 15: [dbt intermediate](week03/day15-dbt-intermediate.md)
 
-15 of 50 days written; the rest follow.
+## Week 4: PySpark
+
+- Day 16: [Spark architecture](week04/day16-spark-architecture.md)
+- Day 17: [DataFrame API and file reads](week04/day17-dataframe-api-and-file-reads.md)
+- Day 18: [Joins, aggregations and windows](week04/day18-joins-aggregations-and-windows.md)
+- Day 19: [PySpark performance tuning](week04/day19-pyspark-performance-tuning.md)
+- Day 20: [Structuring and testing PySpark code](week04/day20-structuring-and-testing-pyspark-code.md)
+
+20 of 50 days written; the rest follow.
