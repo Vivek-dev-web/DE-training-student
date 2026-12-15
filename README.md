@@ -34,6 +34,7 @@ Quizzes are in `quizzes/` (days 5, 10, 15, 20, 25, 30, 35, 40 and 50).
 ```
 data/            generate_data.py (seed 42) and the Azure SQL / control-table scripts
 slides/weekNN/   one PDF per day (dayNN-<topic>.pdf)
+notes/weekNN/    concept notes: one 10–15 minute reading per day
 labs/dayNN/      one lab guide per day: objectives, steps, done-when, checkpoint numbers, code links
 quizzes/         9 quizzes x 15 questions
 capstone/        briefs and rubric

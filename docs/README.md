@@ -6,6 +6,7 @@ Each lab guide links its slides, the checkpoint numbers and the code it uses.
 | Material | Where |
 | --- | --- |
 | Slides (PDF) | [`slides/`](../slides/), one folder per week |
+| Concept notes | [`notes/`](../notes/), one reading per day |
 | Quizzes | [`quizzes/`](../quizzes/) |
 
 ## Week 1: Python for data engineering

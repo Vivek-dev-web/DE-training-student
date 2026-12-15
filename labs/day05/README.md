@@ -1,6 +1,6 @@
 # Day 5: Code quality and packaging
 
-*Week 1 · Python for data engineering · Day 5* · [Slides (PDF)](../../slides/week01/day05-code-quality-and-packaging.pdf)
+*Week 1 · Python for data engineering · Day 5* · [Slides (PDF)](../../slides/week01/day05-code-quality-and-packaging.pdf) · [Concept notes](../../notes/week01/day05-code-quality-and-packaging.md)
 
 Turn this week’s validator into a tested, installable package. Graded lab 1 and quiz 1 today.
 

@@ -1,6 +1,6 @@
 # Day 3: pandas and data profiling
 
-*Week 1 · Python for data engineering · Day 3* · [Slides (PDF)](../../slides/week01/day03-pandas-and-data-profiling.pdf)
+*Week 1 · Python for data engineering · Day 3* · [Slides (PDF)](../../slides/week01/day03-pandas-and-data-profiling.pdf) · [Concept notes](../../notes/week01/day03-pandas-and-data-profiling.md)
 
 Load Cartwise into pandas, profile every dataset and find the problems hidden in it.
 

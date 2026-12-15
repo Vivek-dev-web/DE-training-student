@@ -1,6 +1,6 @@
 # Day 1: Kickoff and Python setup
 
-*Week 1 · Python for data engineering · Day 1* · [Slides (PDF)](../../slides/week01/day01-kickoff-and-python-setup.pdf)
+*Week 1 · Python for data engineering · Day 1* · [Slides (PDF)](../../slides/week01/day01-kickoff-and-python-setup.pdf) · [Concept notes](../../notes/week01/day01-kickoff-and-python-setup.md)
 
 Meet Cartwise Retail, set up your Python workspace and write your first data script.
 
