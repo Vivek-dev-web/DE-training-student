@@ -1,6 +1,6 @@
 # Day 18: Joins, aggregations and windows
 
-*Week 4 · PySpark · Day 18* · [Slides for today](https://claude.ai/artifact/QhUDv2coNoZvNRPiTVgvnZ)
+*Week 4 · PySpark · Day 18* · [Slides (PDF)](../../slides/week04/day18-joins-aggregations-and-windows.pdf)
 
 Answer real Cartwise questions with joins, aggregations, window functions and nested data.
 

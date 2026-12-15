@@ -1,6 +1,6 @@
 # Day 48: Data Factory in Fabric
 
-*Week 10 · Microsoft Fabric · Day 48* · [Slides for today](https://claude.ai/artifact/VH6QumnmS3pMAgvpVJGcbp)
+*Week 10 · Microsoft Fabric · Day 48* · [Slides (PDF)](../../slides/week10/day48-data-factory-in-fabric.pdf)
 
 Rebuild your ADF ingestion in Fabric, mirror a database without pipelines, and clean data with Dataflow Gen2.
 

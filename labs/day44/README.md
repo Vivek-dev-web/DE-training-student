@@ -1,6 +1,6 @@
 # Day 44: Capstone build
 
-*Week 9 · Comparative study and capstone · Day 44* · [Slides for today](https://claude.ai/artifact/HLvg6Ms5G4LMLgRYgHGwAS)
+*Week 9 · Comparative study and capstone · Day 44* · [Slides (PDF)](../../slides/week09/day44-capstone-build.pdf)
 
 A full build day: your team delivers one capstone on the course platform, through your own release pipeline.
 

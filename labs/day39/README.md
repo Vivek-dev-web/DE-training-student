@@ -1,6 +1,6 @@
 # Day 39: CI/CD for Databricks, Functions and infrastructure
 
-*Week 8 · Deployment with Git and Azure DevOps · Day 39* · [Slides for today](https://claude.ai/artifact/JmQDHLa1yTVjtQSNjwjjHc)
+*Week 8 · Deployment with Git and Azure DevOps · Day 39* · [Slides (PDF)](../../slides/week08/day39-ci-cd-for-databricks-functions-and-infrastructure.pdf)
 
 Deploy the lakehouse code, the function app and the Azure resources themselves from one pipeline.
 

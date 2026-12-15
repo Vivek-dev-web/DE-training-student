@@ -10,7 +10,7 @@ deployed data products on Snowflake, Azure Databricks, Azure Data Factory and Mi
 
 1. Do the one-time setup below (Python, Git, the dataset).
 2. Before each week, set up that week's accounts and tools (see **Lab environment setup**).
-3. Each day, open **[docs/README.md](docs/README.md)**: it links the day's slides and its lab guide
+3. Each day, open **[docs/README.md](docs/README.md)**: it links the day's slides (PDFs in `slides/`) and its lab guide
    (`labs/dayNN/README.md`) with the steps, the "done when" checklist and the checkpoint numbers to match.
 4. Work in your own copy (see **Saving your work**), not in this repo.
 
@@ -33,6 +33,7 @@ Quizzes are in `quizzes/` (days 5, 10, 15, 20, 25, 30, 35, 40 and 50).
 
 ```
 data/            generate_data.py (seed 42) and the Azure SQL / control-table scripts
+slides/weekNN/   one PDF per day (dayNN-<topic>.pdf)
 labs/dayNN/      one lab guide per day: objectives, steps, done-when, checkpoint numbers, code links
 quizzes/         9 quizzes x 15 questions
 capstone/        briefs and rubric

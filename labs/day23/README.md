@@ -1,6 +1,6 @@
 # Day 23: Auto Loader and Structured Streaming
 
-*Week 5 · Azure Databricks · Day 23* · [Slides for today](https://claude.ai/artifact/6ZtdC41pe3kNDxrdesazkH)
+*Week 5 · Azure Databricks · Day 23* · [Slides (PDF)](../../slides/week05/day23-auto-loader-and-structured-streaming.pdf)
 
 Load only new files, incrementally and exactly once, then de-duplicate a stream with a watermark.
 

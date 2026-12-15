@@ -1,6 +1,6 @@
 # Day 50: Governance, CI/CD and DP-700
 
-*Week 10 · Microsoft Fabric · Day 50* · [Slides for today](https://claude.ai/artifact/FGvF6QKZ6pTnGFkbczUync)
+*Week 10 · Microsoft Fabric · Day 50* · [Slides (PDF)](../../slides/week10/day50-governance-ci-cd-and-dp-700.pdf)
 
 Secure the Fabric workspace, deploy it like everything else you built, and get ready for the DP-700 exam.
 

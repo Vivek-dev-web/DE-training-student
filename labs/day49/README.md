@@ -1,6 +1,6 @@
 # Day 49: Warehouse, Real-Time Intelligence and Direct Lake
 
-*Week 10 · Microsoft Fabric · Day 49* · [Slides for today](https://claude.ai/artifact/6NWSkL3EsFDo6DA1Rrx5RU)
+*Week 10 · Microsoft Fabric · Day 49* · [Slides (PDF)](../../slides/week10/day49-warehouse-real-time-intelligence-and-direct-lake.pdf)
 
 Serve Cartwise three ways in Fabric: a T-SQL warehouse, live clickstream in KQL, and a Direct Lake report.
 

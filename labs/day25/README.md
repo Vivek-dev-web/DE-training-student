@@ -1,6 +1,6 @@
 # Day 25: Databricks SQL and dbt on Databricks
 
-*Week 5 · Azure Databricks · Day 25* · [Slides for today](https://claude.ai/artifact/EYQppbczW9CEUdTcQhoz9t)
+*Week 5 · Azure Databricks · Day 25* · [Slides (PDF)](../../slides/week05/day25-databricks-sql-and-dbt-on-databricks.pdf)
 
 Run the week 3 dbt project on Databricks, build a dashboard, and govern it with Unity Catalog.
 

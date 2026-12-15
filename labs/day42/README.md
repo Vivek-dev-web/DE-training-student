@@ -1,6 +1,6 @@
 # Day 42: Orchestration and open formats
 
-*Week 9 · Comparative study and capstone · Day 42* · [Slides for today](https://claude.ai/artifact/US2wvP5CiBYAKLyWPLzBTg)
+*Week 9 · Comparative study and capstone · Day 42* · [Slides (PDF)](../../slides/week09/day42-orchestration-and-open-formats.pdf)
 
 Which tool should orchestrate, and can two platforms share one copy of the data? A hands-on look at both questions.
 

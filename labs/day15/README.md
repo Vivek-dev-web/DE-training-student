@@ -1,6 +1,6 @@
 # Day 15: dbt intermediate
 
-*Week 3 · Snowflake advanced and dbt · Day 15* · [Slides for today](https://claude.ai/artifact/Ts9A93W3pzCK9fmKF5q8Er)
+*Week 3 · Snowflake advanced and dbt · Day 15* · [Slides (PDF)](../../slides/week03/day15-dbt-intermediate.pdf)
 
 Build the Cartwise marts: an incremental sales fact, an SCD2 customer dimension and a documented lineage graph.
 

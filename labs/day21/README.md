@@ -1,6 +1,6 @@
 # Day 21: Azure and Databricks setup
 
-*Week 5 · Azure Databricks · Day 21* · [Slides for today](https://claude.ai/artifact/LmTMZVfZS4xg1qsFbvCgB1)
+*Week 5 · Azure Databricks · Day 21* · [Slides (PDF)](../../slides/week05/day21-azure-and-databricks-setup.pdf)
 
 Stand up the Cartwise lakehouse on Azure: storage, Key Vault, a Databricks workspace and Unity Catalog, with no keys in any notebook.
 

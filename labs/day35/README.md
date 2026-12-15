@@ -1,6 +1,6 @@
 # Day 35: ADF performance, cost and reuse
 
-*Week 7 · ADF advanced features and integration · Day 35* · [Slides for today](https://claude.ai/artifact/64EjRAezVwzHNex7rovyaS)
+*Week 7 · ADF advanced features and integration · Day 35* · [Slides (PDF)](../../slides/week07/day35-adf-performance-cost-and-reuse.pdf)
 
 Make the daily run faster and cheaper, package what you built for reuse, and see where Fabric Data Factory fits.
 

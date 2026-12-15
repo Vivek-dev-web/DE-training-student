@@ -1,6 +1,6 @@
 # Day 17: DataFrame API and file reads
 
-*Week 4 · PySpark · Day 17* · [Slides for today](https://claude.ai/artifact/3KuYtfXiqovCgqi9tUdeCJ)
+*Week 4 · PySpark · Day 17* · [Slides (PDF)](../../slides/week04/day17-dataframe-api-and-file-reads.pdf)
 
 Read every Cartwise format with an explicit schema, quarantine the bad lines and write clean Parquet.
 

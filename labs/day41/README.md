@@ -1,6 +1,6 @@
 # Day 41: Snowflake vs Azure Databricks
 
-*Week 9 · Comparative study and capstone · Day 41* · [Slides for today](https://claude.ai/artifact/FcuNKf2tz2GGEXYn3saKip)
+*Week 9 · Comparative study and capstone · Day 41* · [Slides (PDF)](../../slides/week09/day41-snowflake-vs-azure-databricks.pdf)
 
 Compare the two platforms on your own numbers: the same queries, the same dbt build, at 1x and 10x.
 

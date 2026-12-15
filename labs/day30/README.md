@@ -1,6 +1,6 @@
 # Day 30: Mapping data flows
 
-*Week 6 · Azure Data Factory and Azure Functions · Day 30* · [Slides for today](https://claude.ai/artifact/Jij7FEwgRzKHtJLDjHQ89q)
+*Week 6 · Azure Data Factory and Azure Functions · Day 30* · [Slides (PDF)](../../slides/week06/day30-mapping-data-flows.pdf)
 
 Build an SCD2 product dimension visually, then compare it with dbt snapshots and Delta MERGE.
 

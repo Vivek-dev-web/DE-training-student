@@ -1,6 +1,6 @@
 # Day 4: APIs, databases and secrets
 
-*Week 1 · Python for data engineering · Day 4* · [Slides for today](https://claude.ai/artifact/DsNTTx3gPyYdNvEL6o58vQ)
+*Week 1 · Python for data engineering · Day 4* · [Slides (PDF)](../../slides/week01/day04-apis-databases-and-secrets.pdf)
 
 Pull data from a paged REST API, load it into a database, and do it again incrementally, with no secrets in your code.
 

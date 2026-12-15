@@ -1,6 +1,6 @@
 # Day 20: Structuring and testing PySpark code
 
-*Week 4 · PySpark · Day 20* · [Slides for today](https://claude.ai/artifact/TdXEt37i6D2QbUeXQPqHKA)
+*Week 4 · PySpark · Day 20* · [Slides (PDF)](../../slides/week04/day20-structuring-and-testing-pyspark-code.pdf)
 
 Turn this week’s notebook code into a tested library that runs unchanged on Databricks next week.
 

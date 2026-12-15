@@ -1,6 +1,6 @@
 # Day 43: Legacy migration patterns
 
-*Week 9 · Comparative study and capstone · Day 43* · [Slides for today](https://claude.ai/artifact/5nnNZ93Uj12X2qMgjprrLr)
+*Week 9 · Comparative study and capstone · Day 43* · [Slides (PDF)](../../slides/week09/day43-legacy-migration-patterns.pdf)
 
 Move a legacy ETL job to the modern stack: assess it, map its parts, rebuild it and prove the numbers match.
 

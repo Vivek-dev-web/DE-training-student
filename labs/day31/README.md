@@ -1,6 +1,6 @@
 # Day 31: Incremental and event-driven loads
 
-*Week 7 · ADF advanced features and integration · Day 31* · [Slides for today](https://claude.ai/artifact/LU1aYxaCx6cPFgE1XnkQkc)
+*Week 7 · ADF advanced features and integration · Day 31* · [Slides (PDF)](../../slides/week07/day31-incremental-and-event-driven-loads.pdf)
 
 Load only what changed, on time windows or when files land, and make every run safe to repeat.
 

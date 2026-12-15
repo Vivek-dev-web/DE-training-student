@@ -1,6 +1,6 @@
 # Day 14: dbt fundamentals
 
-*Week 3 · Snowflake advanced and dbt · Day 14* · [Slides for today](https://claude.ai/artifact/884jUfptb7aitJ65D2qXs3)
+*Week 3 · Snowflake advanced and dbt · Day 14* · [Slides (PDF)](../../slides/week03/day14-dbt-fundamentals.pdf)
 
 Start the Cartwise dbt project: sources, staging models and tests that catch the planted data problems.
 

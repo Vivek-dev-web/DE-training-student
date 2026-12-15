@@ -1,6 +1,6 @@
 # Day 29: Azure Functions for data engineering
 
-*Week 6 · Azure Data Factory and Azure Functions · Day 29* · [Slides for today](https://claude.ai/artifact/TubPqByBfWBLje8iSVGAY3)
+*Week 6 · Azure Data Factory and Azure Functions · Day 29* · [Slides (PDF)](../../slides/week06/day29-azure-functions-for-data-engineering.pdf)
 
 Your week 1 validator becomes a serverless function that ADF calls before every load.
 

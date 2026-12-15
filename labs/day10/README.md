@@ -1,6 +1,6 @@
 # Day 10: Snowflake data features
 
-*Week 2 · Foundations and Snowflake core · Day 10* · [Slides for today](https://claude.ai/artifact/Y8FABhmbqDWbjaZTM2Potz)
+*Week 2 · Foundations and Snowflake core · Day 10* · [Slides (PDF)](../../slides/week02/day10-snowflake-data-features.pdf)
 
 Time Travel, zero-copy cloning and secure views: the features that make Snowflake forgiving to work in.
 

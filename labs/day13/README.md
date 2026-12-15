@@ -1,6 +1,6 @@
 # Day 13: Snowpark and Snowflake AI
 
-*Week 3 · Snowflake advanced and dbt · Day 13* · [Slides for today](https://claude.ai/artifact/FwsCzMnYsqXGNCRmyU8J4h)
+*Week 3 · Snowflake advanced and dbt · Day 13* · [Slides (PDF)](../../slides/week03/day13-snowpark-and-snowflake-ai.pdf)
 
 Run Python inside Snowflake with Snowpark, and try Cortex AI functions on Cartwise data.
 

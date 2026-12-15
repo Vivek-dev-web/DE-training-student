@@ -1,6 +1,6 @@
 # Day 16: Spark architecture
 
-*Week 4 · PySpark · Day 16* · [Slides for today](https://claude.ai/artifact/RaY9aPBvSvpzQ7oweJNjiB)
+*Week 4 · PySpark · Day 16* · [Slides (PDF)](../../slides/week04/day16-spark-architecture.pdf)
 
 How Spark spreads work across a cluster, and how to watch it happen in the Spark UI, on your own laptop.
 

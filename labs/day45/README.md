@@ -1,6 +1,6 @@
 # Day 45: Capstone review and career prep
 
-*Week 9 · Comparative study and capstone · Day 45* · [Slides for today](https://claude.ai/artifact/CmXUnmXDQFvL8s5iL6MKj5)
+*Week 9 · Comparative study and capstone · Day 45* · [Slides (PDF)](../../slides/week09/day45-capstone-review-and-career-prep.pdf)
 
 Present your capstone, review each other’s architecture and cost, and plan your certification path.
 

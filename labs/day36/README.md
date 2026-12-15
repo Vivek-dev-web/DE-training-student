@@ -1,6 +1,6 @@
 # Day 36: Git for data teams
 
-*Week 8 · Deployment with Git and Azure DevOps · Day 36* · [Slides for today](https://claude.ai/artifact/EmBgQuEPwaeWTQDH5FAiza)
+*Week 8 · Deployment with Git and Azure DevOps · Day 36* · [Slides (PDF)](../../slides/week08/day36-git-for-data-teams.pdf)
 
 Branches, pull requests and merge conflicts: how a data team changes shared code without breaking it.
 

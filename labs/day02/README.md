@@ -1,6 +1,6 @@
 # Day 2: Files, errors and logging
 
-*Week 1 · Python for data engineering · Day 2* · [Slides for today](https://claude.ai/artifact/1PNe8KoD3uTvBt1kyQSsz8)
+*Week 1 · Python for data engineering · Day 2* · [Slides (PDF)](../../slides/week01/day02-files-errors-and-logging.pdf)
 
 Read every Cartwise file format safely, handle bad data and build a file validator.
 

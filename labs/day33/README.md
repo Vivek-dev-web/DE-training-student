@@ -1,6 +1,6 @@
 # Day 33: Security and networking
 
-*Week 7 · ADF advanced features and integration · Day 33* · [Slides for today](https://claude.ai/artifact/7vZwbtpQXRvt82CUPsoKgM)
+*Week 7 · ADF advanced features and integration · Day 33* · [Slides (PDF)](../../slides/week07/day33-security-and-networking.pdf)
 
 Take the platform off the public internet: managed virtual network, private endpoints and a self-hosted runtime for on-premises data.
 

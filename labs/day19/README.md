@@ -1,6 +1,6 @@
 # Day 19: PySpark performance tuning
 
-*Week 4 · PySpark · Day 19* · [Slides for today](https://claude.ai/artifact/LTy13ghoTz1BxYriyMjMqf)
+*Week 4 · PySpark · Day 19* · [Slides (PDF)](../../slides/week04/day19-pyspark-performance-tuning.pdf)
 
 Find what makes a Spark job slow, fix it, and prove the fix with plans and timings.
 
