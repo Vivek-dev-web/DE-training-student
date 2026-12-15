@@ -1,6 +1,6 @@
 # Day 46: Fabric foundations and OneLake
 
-*Week 10 · Microsoft Fabric · Day 46* · [Slides (PDF)](../../slides/week10/day46-fabric-foundations-and-onelake.pdf)
+*Week 10 · Microsoft Fabric · Day 46* · [Slides (PDF)](../../slides/week10/day46-fabric-foundations-and-onelake.pdf) · [Concept notes](../../notes/week10/day46-fabric-foundations-and-onelake.md)
 
 Meet Microsoft Fabric and point it at the lake you already built, without copying a single file.
 

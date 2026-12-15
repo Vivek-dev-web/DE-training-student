@@ -1,6 +1,6 @@
 # Day 47: Lakehouse engineering with Spark
 
-*Week 10 · Microsoft Fabric · Day 47* · [Slides (PDF)](../../slides/week10/day47-lakehouse-engineering-with-spark.pdf)
+*Week 10 · Microsoft Fabric · Day 47* · [Slides (PDF)](../../slides/week10/day47-lakehouse-engineering-with-spark.pdf) · [Concept notes](../../notes/week10/day47-lakehouse-engineering-with-spark.md)
 
 Run your week 4 PySpark library in Fabric and build silver and gold tables in OneLake.
 

@@ -76,4 +76,10 @@ read. Read it after the session, or before it if you like to come prepared.
 - Day 44: [Capstone build](week09/day44-capstone-build.md)
 - Day 45: [Capstone review and career prep](week09/day45-capstone-review-and-career-prep.md)
 
-45 of 50 days written; the rest follow.
+## Week 10: Microsoft Fabric
+
+- Day 46: [Fabric foundations and OneLake](week10/day46-fabric-foundations-and-onelake.md)
+- Day 47: [Lakehouse engineering with Spark](week10/day47-lakehouse-engineering-with-spark.md)
+- Day 48: [Data Factory in Fabric](week10/day48-data-factory-in-fabric.md)
+- Day 49: [Warehouse, Real-Time Intelligence and Direct Lake](week10/day49-warehouse-real-time-intelligence-and-direct-lake.md)
+- Day 50: [Governance, CI/CD and DP-700](week10/day50-governance-ci-cd-and-dp-700.md)
