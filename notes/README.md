@@ -20,4 +20,12 @@ read. Read it after the session, or before it if you like to come prepared.
 - Day 9: [Loading data into Snowflake](week02/day09-loading-data-into-snowflake.md)
 - Day 10: [Snowflake data features](week02/day10-snowflake-data-features.md)
 
-10 of 50 days written; the rest follow.
+## Week 3: Snowflake advanced and dbt
+
+- Day 11: [Change processing: streams, tasks and dynamic tables](week03/day11-change-processing-streams-tasks-and-dynamic-tables.md)
+- Day 12: [Performance, cost and governance](week03/day12-performance-cost-and-governance.md)
+- Day 13: [Snowpark and Snowflake AI](week03/day13-snowpark-and-snowflake-ai.md)
+- Day 14: [dbt fundamentals](week03/day14-dbt-fundamentals.md)
+- Day 15: [dbt intermediate](week03/day15-dbt-intermediate.md)
+
+15 of 50 days written; the rest follow.

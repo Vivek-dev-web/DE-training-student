@@ -1,6 +1,6 @@
 # Day 11: Change processing: streams, tasks and dynamic tables
 
-*Week 3 · Snowflake advanced and dbt · Day 11* · [Slides (PDF)](../../slides/week03/day11-change-processing-streams-tasks-and-dynamic-tables.pdf)
+*Week 3 · Snowflake advanced and dbt · Day 11* · [Slides (PDF)](../../slides/week03/day11-change-processing-streams-tasks-and-dynamic-tables.pdf) · [Concept notes](../../notes/week03/day11-change-processing-streams-tasks-and-dynamic-tables.md)
 
 Apply a week of customer changes in Snowflake, first with a stream and a task, then with a dynamic table.
 

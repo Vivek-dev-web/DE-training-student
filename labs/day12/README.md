@@ -1,6 +1,6 @@
 # Day 12: Performance, cost and governance
 
-*Week 3 · Snowflake advanced and dbt · Day 12* · [Slides (PDF)](../../slides/week03/day12-performance-cost-and-governance.pdf)
+*Week 3 · Snowflake advanced and dbt · Day 12* · [Slides (PDF)](../../slides/week03/day12-performance-cost-and-governance.pdf) · [Concept notes](../../notes/week03/day12-performance-cost-and-governance.md)
 
 Make Snowflake fast, cheap and safe: read the query profile, size warehouses, then mask and filter sensitive data.
 
