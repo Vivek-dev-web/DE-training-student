@@ -1,6 +1,6 @@
 # Day 24: Lakeflow pipelines and jobs
 
-*Week 5 · Azure Databricks · Day 24* · [Slides (PDF)](../../slides/week05/day24-lakeflow-pipelines-and-jobs.pdf)
+*Week 5 · Azure Databricks · Day 24* · [Slides (PDF)](../../slides/week05/day24-lakeflow-pipelines-and-jobs.pdf) · [Concept notes](../../notes/week05/day24-lakeflow-pipelines-and-jobs.md)
 
 Declare the whole bronze-to-gold flow as a Lakeflow pipeline with data-quality expectations, then schedule it as a job.
 

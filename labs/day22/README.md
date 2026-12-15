@@ -1,6 +1,6 @@
 # Day 22: Delta Lake
 
-*Week 5 · Azure Databricks · Day 22* · [Slides (PDF)](../../slides/week05/day22-delta-lake.pdf)
+*Week 5 · Azure Databricks · Day 22* · [Slides (PDF)](../../slides/week05/day22-delta-lake.pdf) · [Concept notes](../../notes/week05/day22-delta-lake.md)
 
 Make the lake reliable: ACID tables, MERGE, Time Travel and schema rules on Cartwise data.
 

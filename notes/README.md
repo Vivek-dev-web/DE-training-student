@@ -36,4 +36,12 @@ read. Read it after the session, or before it if you like to come prepared.
 - Day 19: [PySpark performance tuning](week04/day19-pyspark-performance-tuning.md)
 - Day 20: [Structuring and testing PySpark code](week04/day20-structuring-and-testing-pyspark-code.md)
 
-20 of 50 days written; the rest follow.
+## Week 5: Azure Databricks
+
+- Day 21: [Azure and Databricks setup](week05/day21-azure-and-databricks-setup.md)
+- Day 22: [Delta Lake](week05/day22-delta-lake.md)
+- Day 23: [Auto Loader and Structured Streaming](week05/day23-auto-loader-and-structured-streaming.md)
+- Day 24: [Lakeflow pipelines and jobs](week05/day24-lakeflow-pipelines-and-jobs.md)
+- Day 25: [Databricks SQL and dbt on Databricks](week05/day25-databricks-sql-and-dbt-on-databricks.md)
+
+25 of 50 days written; the rest follow.
